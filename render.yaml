@@ -1,1 +1,7 @@
-
+services:
+  - type: web
+    name: applyflow-registration
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
