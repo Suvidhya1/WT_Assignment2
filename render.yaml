@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: applyflow-registration
+    name: registration_wt
     runtime: docker
     plan: free
     healthCheckPath: /
