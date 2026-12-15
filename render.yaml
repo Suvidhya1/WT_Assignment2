@@ -1,7 +1,12 @@
 services:
   - type: web
-    name: registration_wt
+    name: applyflow-registration
     runtime: docker
     plan: free
-    healthCheckPath: /
-    autoDeploy: true
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /index.html
+    envVars:
+      - key: PORT
+        value: "80"
