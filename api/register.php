@@ -1,146 +1,104 @@
 
 <?php
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: index.html");
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    header("Location: ../index.html");
     exit;
 }
 
-header("Cache-Control: no-store");
+$name = trim($_POST["name"] ?? "");
+$email = trim($_POST["email"] ?? "");
+$phone = $_POST["phone"] ?? "";
+$gender = $_POST["gender"] ?? "";
+$course = $_POST["course"] ?? "";
 
-function getInput($key) {
-    $value = $_POST[$key] ?? "";
-    return is_string($value) ? trim($value) : "";
+if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL)
+    || !preg_match("/^[0-9]{10}$/", $phone)
+    || !in_array($gender, ["Male", "Female", "Other"])
+    || !in_array($course, ["B.E.", "BCA", "B.Sc.", "B.Com.", "MCA"])) {
+    exit("Invalid registration details.");
 }
 
-function escape($value) {
+function safe($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-$name = getInput("name");
-$email = getInput("email");
-$phone = getInput("phone");
-$gender = getInput("gender");
-$course = getInput("course");
-$address = getInput("address");
-
-$genders = [
-    "Male",
-    "Female",
-    "Prefer not to say"
-];
-
-$courses = [
-    "Computer Science",
-    "Information Science",
-    "Artificial Intelligence",
-    "Electronics Engineering",
-    "Mechanical Engineering"
-];
-
-$valid =
-    strlen($name) >= 2 &&
-    strlen($name) <= 100 &&
-    strlen($email) <= 150 &&
-    filter_var($email, FILTER_VALIDATE_EMAIL) &&
-    preg_match("/^[0-9]{10}$/", $phone) &&
-    in_array($gender, $genders, true) &&
-    in_array($course, $courses, true) &&
-    $address !== "" &&
-    strlen($address) <= 500;
-
-if (!$valid) {
-    http_response_code(400);
-}
-
+date_default_timezone_set("Asia/Kolkata");
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Registration Result</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>Student Application Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<div class="application">
 
-        <?php if ($valid): ?>
-
-            <div class="success-icon">✓</div>
-
-            <h1 class="success-title">
-                Registration Successful!
-            </h1>
-
-            <p class="subtitle">
-                Your application has been submitted successfully.
-            </p>
-
-            <div class="details">
-
-                <div class="detail-row">
-                    <strong>Full Name</strong>
-                    <p><?= escape($name) ?></p>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Email Address</strong>
-                    <p><?= escape($email) ?></p>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Phone Number</strong>
-                    <p><?= escape($phone) ?></p>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Gender</strong>
-                    <p><?= escape($gender) ?></p>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Selected Course</strong>
-                    <p><?= escape($course) ?></p>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Address</strong>
-                    <p><?= escape($address) ?></p>
-                </div>
-
-            </div>
-
-            <button onclick="window.print()">
-                Print Application
-            </button>
-
-            <a href="index.html" class="btn secondary-btn">
-                New Registration
-            </a>
-
-        <?php else: ?>
-
-            <h1>Registration Failed</h1>
-
-            <p class="subtitle">
-                Please enter valid information in all fields.
-            </p>
-
-            <a href="index.html" class="btn">
-                Return to Form
-            </a>
-
-        <?php endif; ?>
-
+    <div class="application-header">
+        <h1>STUDENT APPLICATION FORM</h1>
+        <p>Online Registration System</p>
     </div>
+
+    <h3 class="success">
+        Registration Successful!
+    </h3>
+
+    <h3>Applicant Details</h3>
+
+    <table>
+        <tr>
+            <th>Full Name</th>
+            <td><?= safe($name) ?></td>
+        </tr>
+        <tr>
+            <th>Email Address</th>
+            <td><?= safe($email) ?></td>
+        </tr>
+        <tr>
+            <th>Phone Number</th>
+            <td><?= safe($phone) ?></td>
+        </tr>
+        <tr>
+            <th>Gender</th>
+            <td><?= safe($gender) ?></td>
+        </tr>
+        <tr>
+            <th>Course Applied</th>
+            <td><?= safe($course) ?></td>
+        </tr>
+        <tr>
+            <th>Application Status</th>
+            <td>Submitted</td>
+        </tr>
+    </table>
+
+    <div class="declaration">
+        <h3>Declaration</h3>
+        <p>
+            I hereby declare that the information provided
+            in this application is correct to the best
+            of my knowledge.
+        </p>
+    </div>
+
+    <div class="signature">
+        <p>Date: <?= date("d/m/Y") ?></p>
+        <p>_________________<br>Applicant Signature</p>
+    </div>
+
+    <div class="actions">
+        <button onclick="window.print()">
+            Print Application
+        </button>
+
+        <a class="btn" href="../index.html">
+            Register Again
+        </a>
+    </div>
+
+</div>
 
 </body>
 </html>
