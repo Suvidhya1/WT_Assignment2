@@ -1,56 +1,118 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Registration</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration Portal</title>
+
     <link rel="stylesheet" href="style.css">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Student Registration</h2>
 
-    <form id="registrationForm" action="api/register.php" method="POST">
+    <div class="form-header">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
 
-        <label>Full Name</label>
-        <input type="text" name="name" placeholder="eg.Rahul" required>
+        <div>
+            <h2>Student Registration</h2>
+            <p>Academic Enrollment Portal</p>
+        </div>
+    </div>
 
-        <label>Email Address</label>
-        <input type="email" name="email" placeholder="eg. rahul@gmail.com"required>
+    <form id="registrationForm"
+          action="api/register.php" method="POST">
 
-        <label>Phone Number</label>
-        <input type="tel" name="phone" placeholder="eg. 12345678xx" id="phone"
-               pattern="[0-9]{10}" required>
+        <h3>PERSONAL INFORMATION</h3>
 
-        <label>Gender</label>
-        <select name="gender" required>
-            <option value="" selected></option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-        </select>
+        <div class="form-grid">
 
-        <label>Course</label>
-        <select name="course" required>
-            <option value="" selected></option>
-            <option value="B.E.">B.E.</option>
-            <option value="BCA">BCA</option>
-            <option value="B.Sc.">B.Sc.</option>
-            <option value="B.Com.">B.Com.</option>
-            <option value="MCA">MCA</option>
-        </select>
+            <div class="form-group full-width">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name" required>
+            </div>
 
-        <label>Address</label>
-        <textarea placeholder="Enter Address"></textarea>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email"
+                       placeholder="name@email.com" required>
+            </div>
 
-        <button type="submit">Register</button>
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="10-digit number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course *</label>
+
+                <select id="course" name="course" required>
+                    <option value="" disabled selected>Select course</option>
+                    <option value="B.E.">B.E.</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Sc.">B.Sc.</option>
+                    <option value="B.Com.">B.Com.</option>
+                    <option value="MCA">MCA</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Residential Address *</label>
+
+                <textarea id="address" name="address" rows="3"
+                    placeholder="Enter your complete residential address"
+                    required></textarea>
+            </div>
+
+        </div>
+
+        <p class="required-note">* All fields are mandatory.</p>
+
+        <div class="button-group">
+
+            <button type="reset" class="reset-btn">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset Form
+            </button>
+
+            <button type="submit" class="register-btn">
+                Register Student
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
 
     </form>
+
 </div>
+
+<footer>
+    Student Registration Portal &middot; Academic Services
+</footer>
 
 </body>
 </html>
